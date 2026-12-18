@@ -1,0 +1,21 @@
+# Checks API spike (pull_request): the job creates check runs itself, with the run's GITHUB_TOKEN.
+name: Checks spike
+on:
+  pull_request:
+permissions: {}
+jobs:
+  spike-job:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      checks: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node spike/check.mjs
+        env:
+          MODE: in-job
+          GITHUB_TOKEN: ${{ github.token }}
+          IMAGE_SHA: 0000

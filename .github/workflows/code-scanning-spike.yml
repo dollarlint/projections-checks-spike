@@ -1,0 +1,24 @@
+# The same findings as SARIF, uploaded to code scanning, to compare with the check run.
+name: Code scanning spike
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  sarif:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node spike/sarif.mjs > projections.sarif
+      - uses: github/codeql-action/upload-sarif@v3
+        continue-on-error: true
+        with:
+          sarif_file: projections.sarif
+          category: projections

@@ -1,0 +1,23 @@
+# Checks API spike (workflow_run): the privileged consumer creates the "Projections" check on the PR's head SHA.
+name: Checks spike consumer
+on:
+  workflow_run:
+    workflows: [Checks spike]
+    types: [completed]
+permissions: {}
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      checks: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node spike/check.mjs
+        env:
+          MODE: consumer
+          GITHUB_TOKEN: ${{ github.token }}
+          SPIKE_CONCLUSION: ${{ vars.SPIKE_CONCLUSION }}

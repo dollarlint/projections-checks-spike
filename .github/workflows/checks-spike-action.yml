@@ -1,0 +1,19 @@
+# Checks API spike: does a workflow receive a requested_action click on a GITHUB_TOKEN-created check run?
+name: Checks spike requested action
+on:
+  check_run:
+    types: [requested_action]
+permissions: {}
+jobs:
+  clicked:
+    runs-on: ubuntu-latest
+    permissions:
+      checks: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node spike/check.mjs
+        env:
+          MODE: action
+          GITHUB_TOKEN: ${{ github.token }}
