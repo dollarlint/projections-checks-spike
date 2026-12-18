@@ -21,3 +21,4 @@ jobs:
           MODE: consumer
           GITHUB_TOKEN: ${{ github.token }}
           SPIKE_CONCLUSION: ${{ vars.SPIKE_CONCLUSION }}
+          IMAGE_SHA: 8d642143db1a3e450aa3de6ff5bfbed98a396e80

@@ -18,4 +18,4 @@ jobs:
         env:
           MODE: in-job
           GITHUB_TOKEN: ${{ github.token }}
-          IMAGE_SHA: 0000
+          IMAGE_SHA: 8d642143db1a3e450aa3de6ff5bfbed98a396e80
